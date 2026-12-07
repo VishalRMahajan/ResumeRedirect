@@ -26,10 +26,4 @@ export const ResumeConfig = {
     title: "Vishal Mahajan | Developer Resume",
     description: "Resume of Vishal Mahajan (VishalRMahajan).",
   },
-  // Email notification settings
-  // This will send an email notification when the resume link is opened
-  // You can set this to false if you don't want to receive email notifications
-  notifications: {
-    sendMail: true,
-  },
 };

@@ -22,8 +22,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* { box-sizing: border-box; }
-html { min-height: 100%; background: var(--background); }
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background: var(--background);
+}
 body {
   min-height: 100vh;
   background: var(--background);
@@ -41,39 +46,69 @@ body {
   clip-path: inset(0 100% 0 0);
   animation: logo-mark-reveal 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.loading-logo .animated-logo__mark--first { animation-delay: 0ms; }
-.loading-logo .animated-logo__mark--second { animation-delay: 420ms; }
+.loading-logo .animated-logo__mark--first {
+  animation-delay: 0ms;
+}
+.loading-logo .animated-logo__mark--second {
+  animation-delay: 420ms;
+}
 .loading-logo .animated-logo__mark--accent {
-  animation: logo-mark-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both,
+  animation:
+    logo-mark-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both,
     logo-accent-settle 520ms cubic-bezier(0.2, 0.85, 0.25, 1.2) 700ms both;
   transform-box: fill-box;
   transform-origin: center;
 }
 .loading-logo .animated-logo__mark--dot {
-  animation: logo-mark-reveal 360ms cubic-bezier(0.16, 1, 0.3, 1) 1020ms both,
+  animation:
+    logo-mark-reveal 360ms cubic-bezier(0.16, 1, 0.3, 1) 1020ms both,
     logo-dot-arrive 420ms cubic-bezier(0.2, 0.85, 0.25, 1.25) 1020ms both;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 @keyframes logo-mark-reveal {
-  0% { clip-path: inset(0 100% 0 0); opacity: 0.72; }
-  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.72;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
 }
 @keyframes logo-accent-settle {
-  0% { transform: translateY(7px) scale(0.86); }
-  75% { transform: translateY(-1px) scale(1.025); }
-  100% { transform: translateY(0) scale(1); }
+  0% {
+    transform: translateY(7px) scale(0.86);
+  }
+  75% {
+    transform: translateY(-1px) scale(1.025);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 @keyframes logo-dot-arrive {
-  0% { transform: scale(0.45) rotate(-18deg); }
-  72% { transform: scale(1.12) rotate(3deg); }
-  100% { transform: scale(1) rotate(0); }
+  0% {
+    transform: scale(0.45) rotate(-18deg);
+  }
+  72% {
+    transform: scale(1.12) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-logo .animated-logo__mark { clip-path: none; animation: none; transform: none; }
-  *, *::before, *::after {
+  .loading-logo .animated-logo__mark {
+    clip-path: none;
+    animation: none;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

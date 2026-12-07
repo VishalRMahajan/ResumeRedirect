@@ -2,7 +2,7 @@ export function AnimatedLogo({ className }: { className?: string }) {
   return (
     <svg
       aria-label="Vishal Mahajan"
-      className={`animated-logo h-auto w-[104px] sm:w-[128px] ${className ?? ''}`}
+      className={`animated-logo h-auto w-[104px] sm:w-[128px] ${className ?? ""}`}
       role="img"
       viewBox="0 0 400 134"
       fill="none"

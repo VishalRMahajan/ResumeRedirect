@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 type ProgressBarProps = {
   onComplete: () => void;
@@ -42,7 +42,7 @@ export default function ProgressBar({
   return (
     <div aria-live="polite">
       <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-        Loading R esume
+        Loading Resume
       </p>
       <div
         className="h-1 w-full overflow-hidden rounded-full bg-muted"
