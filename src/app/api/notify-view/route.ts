@@ -60,7 +60,6 @@ export async function POST(request: Request) {
     eventId: body.eventId,
     source,
     occurredAt: new Date(),
-    isTest: false,
   });
 
   return NextResponse.json({ success: true, duplicate: result.duplicate });

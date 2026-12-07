@@ -3,12 +3,28 @@
 import { useCallback, useEffect, useRef, useState, Suspense } from "react";
 import { ResumeConfig } from "../../ResumeConfig";
 import { useSearchParams } from "next/navigation";
+import Script from "next/script";
 
 import { AnimatedLogo } from "../components/AnimatedLogo";
 import ProgressBar from "../components/ProgressBar";
 
+const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
+const isValidClarityProjectId = /^[A-Za-z0-9_-]{1,64}$/.test(
+  clarityProjectId ?? "",
+);
+
 interface SearchParamsHandlerProps {
   onSourceReceived: (source: string) => void;
+}
+
+function ClarityScript() {
+  if (!isValidClarityProjectId || !clarityProjectId) return null;
+
+  return (
+    <Script id="microsoft-clarity" strategy="afterInteractive">
+      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${clarityProjectId}");`}
+    </Script>
+  );
 }
 
 function SearchParamsHandler({ onSourceReceived }: SearchParamsHandlerProps) {
@@ -66,6 +82,7 @@ export default function Home() {
 
   return (
     <main className="resume-loader min-h-screen bg-background text-foreground">
+      <ClarityScript />
       <Suspense fallback={null}>
         <SearchParamsHandler onSourceReceived={setSource} />
       </Suspense>

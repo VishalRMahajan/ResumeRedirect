@@ -1,9 +1,5 @@
 import "server-only";
-import {
-  getChannelStatus,
-  isTelegramWebhookSecretConfigured,
-  notificationConfig,
-} from "./config";
+import { getChannelStatus } from "./config";
 import { sendEmailNotification } from "./email";
 import { sendTelegramNotification } from "./telegram";
 import type { NotificationChannel, ResumeNotificationEvent } from "./types";
@@ -70,34 +66,4 @@ export async function dispatchResumeNotification(
     sendToChannel("telegram", event),
   ]);
   return { duplicate: false };
-}
-
-export async function sendTestNotification(channel: NotificationChannel) {
-  const status = getChannelStatus(channel);
-  if (status !== "ready") throw new Error(status);
-
-  const event: ResumeNotificationEvent = {
-    eventId: `test-${crypto.randomUUID()}`,
-    source: "Direct",
-    occurredAt: new Date(),
-    isTest: true,
-  };
-
-  if (channel === "email") {
-    await sendEmailNotification(event);
-  } else {
-    await sendTelegramNotification(event);
-  }
-}
-
-export function getNotificationSettingsStatus() {
-  const testSecret = process.env.NOTIFICATION_TEST_SECRET;
-  return {
-    email: getChannelStatus("email"),
-    telegram: getChannelStatus("telegram"),
-    telegramWebhookReady: isTelegramWebhookSecretConfigured(),
-    testAvailable: Boolean(testSecret && testSecret.length >= 32),
-    emailEnabled: notificationConfig.email.enabled,
-    telegramEnabled: notificationConfig.telegram.enabled,
-  };
 }

@@ -4,14 +4,6 @@ import { escapeHtml, notificationDetails } from "./format";
 import type { ResumeNotificationEvent } from "./types";
 
 function formatTelegramMessage(event: ResumeNotificationEvent) {
-  if (event.isTest) {
-    return [
-      "🧪 <b>Test notification</b>",
-      "",
-      "Telegram notifications are configured correctly.",
-    ].join("\n");
-  }
-
   const { source, date, time, resumeUrl } = notificationDetails(event);
   const lines = [
     "📄 <b>Resume opened</b>",

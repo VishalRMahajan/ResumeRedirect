@@ -4,7 +4,6 @@ export interface ResumeNotificationEvent {
   eventId: string;
   source: string;
   occurredAt: Date;
-  isTest: boolean;
 }
 
 interface NotificationChannelStatus {
@@ -22,6 +21,5 @@ export interface NotificationConfig {
   telegram: NotificationChannelStatus & {
     botToken: string;
     chatId: string;
-    ownerId: string;
   };
 }

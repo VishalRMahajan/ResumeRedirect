@@ -39,23 +39,6 @@ function renderEmail(content: string, preheader: string) {
 </html>`;
 }
 
-function renderTestEmail() {
-  return renderEmail(
-    `<tr>
-      <td class="email-content" style="padding:38px 34px 42px;border-top:2px solid #FF6B4A;">
-        <h1 style="margin:0;color:#171717;font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;font-weight:600;line-height:1.2;">Test notification</h1>
-        <p style="margin:18px 0 0;color:#68645D;font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.6;">Email notifications are configured correctly.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:18px 30px;border-top:1px solid #DED7CA;">
-        <p style="margin:0;color:#68645D;font-family:Inter,Arial,sans-serif;font-size:13px;">Vishal Mahajan</p>
-      </td>
-    </tr>`,
-    "Test notification. Email notifications are configured correctly.",
-  );
-}
-
 function renderResumeEmail(event: ResumeNotificationEvent) {
   const { source, date, time, resumeUrl } = notificationDetails(event);
   const safeSubjectSource = source
@@ -112,12 +95,7 @@ function renderResumeEmail(event: ResumeNotificationEvent) {
 
 export async function sendEmailNotification(event: ResumeNotificationEvent) {
   const { email } = notificationConfig;
-  const message = event.isTest
-    ? {
-        subject: "Test notification | ResumeRedirect",
-        html: renderTestEmail(),
-      }
-    : renderResumeEmail(event);
+  const message = renderResumeEmail(event);
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
