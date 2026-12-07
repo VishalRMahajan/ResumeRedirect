@@ -89,9 +89,24 @@ NOTIFICATION_EMAIL=notify@example.com
 TELEGRAM_NOTIFICATIONS_ENABLED=false
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
+TELEGRAM_WEBHOOK_SECRET=
 ```
 
 Email and Telegram notifications can be enabled independently or together. Create a Telegram bot using [@BotFather](https://t.me/BotFather) and press Start before using it.
+
+### Telegram webhook
+
+The webhook handles incoming messages only to ignore your configured `TELEGRAM_CHAT_ID` and reply to other chats with the requested GIF. It does not process commands. Configure `TELEGRAM_WEBHOOK_SECRET` in `.env.local` or Vercel with at least 32 random characters; generate one with `openssl rand -hex 32`. Register the webhook from a trusted terminal where `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` are set:
+
+```sh
+curl --fail-with-body --silent --show-error \
+  "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
+  --data-urlencode "url=https://your-domain.example/api/telegram/webhook" \
+  --data-urlencode "secret_token=${TELEGRAM_WEBHOOK_SECRET}" \
+  --data-urlencode 'allowed_updates=["message"]'
+```
+
+Replace the example domain with your deployment URL. Keep the bot token and webhook secret server-side. If Telegram cannot send the GIF, the webhook sends the same caption as text.
 
 Microsoft Clarity analytics is optional. Leave its project ID empty to disable it.
 
